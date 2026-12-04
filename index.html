@@ -71,6 +71,8 @@
     /* Unslop pass: cards sit on borders, not coloured glows; one easing curve for all motion */
     a, button, .activity-card, .group { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
     .activity-card, .group { transition: border-color .18s cubic-bezier(0.22, 1, 0.36, 1), background-color .18s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* Separate pages: Donation & Membership views are toggled by the router in the script */
+    .back-home-link { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.875rem; padding: 0.55rem 1rem; border-radius: 0.5rem; transition: background-color .18s cubic-bezier(0.22, 1, 0.36, 1), color .18s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body class="bg-[#F8FAF9] text-slate-800 antialiased selection:bg-brand-red selection:text-white flex flex-col min-h-screen">
@@ -1074,9 +1076,45 @@
       </div>
     </section>
 
-    <!-- ================= DONATION SECTION ================= -->
+    <!-- ================= QUICK PAGE LINKS (Home only — full Donation & Membership live on their own pages) ================= -->
+    <section id="page-links" class="py-16 bg-white border-t border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+          <a href="#donation" class="block bg-brand-greenDark text-white rounded-xl p-6 sm:p-7 border border-emerald-800 hover:bg-[#00563f] transition-colors">
+            <div class="flex items-start gap-4">
+              <span class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-hand-holding-heart"></i></span>
+              <span>
+                <span class="block text-lg sm:text-xl font-semibold">অনুদান পাঠান</span>
+                <span class="block text-sm text-emerald-100 mt-1 leading-relaxed">বিকাশ, নগদ ও রকেট নম্বরে মানবিক কাজে আপনার অনুদান পাঠাতে এই পেজে যান।</span>
+                <span class="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-emerald-300">অনুদান পেজে যান <i class="fa-solid fa-arrow-right text-xs"></i></span>
+              </span>
+            </div>
+          </a>
+
+          <a href="#join" class="block bg-white rounded-xl p-6 sm:p-7 border-2 border-emerald-100 hover:border-brand-green transition-colors">
+            <div class="flex items-start gap-4">
+              <span class="w-12 h-12 rounded-xl bg-emerald-100 text-brand-green flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-user-plus"></i></span>
+              <span>
+                <span class="block text-lg sm:text-xl font-semibold text-slate-900">সদস্য হতে আবেদন করুন</span>
+                <span class="block text-sm text-slate-600 mt-1 leading-relaxed">ছবি ও প্রয়োজনীয় তথ্য দিয়ে স্বেচ্ছাসেবক সদস্য আবেদন ফরমটি পূরণ করতে এই পেজে যান।</span>
+                <span class="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-brand-green">আবেদন পেজে যান <i class="fa-solid fa-arrow-right text-xs"></i></span>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DONATION PAGE (separate page view) ================= -->
     <section id="donation" class="py-20 bg-brand-greenDark text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <a href="#home" class="back-home-link bg-[#00563f] border border-emerald-700 text-emerald-100 hover:bg-[#00604a] hover:text-white">
+            <i class="fa-solid fa-arrow-left text-xs"></i> হোমে ফিরুন
+          </a>
+        </div>
         
         <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <span class="bg-brand-red text-white font-semibold text-xs sm:text-sm  px-4 py-1.5 rounded-md">
@@ -1184,9 +1222,14 @@
       </div>
     </section>
 
-    <!-- ================= INTERACTIVE MEMBERSHIP FORM ================= -->
+    <!-- ================= MEMBERSHIP PAGE (separate page view) ================= -->
     <section id="join" class="py-20 bg-[#F4FBF7] border-t border-emerald-100">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-6">
+          <a href="#home" class="back-home-link bg-white border border-emerald-200 text-brand-green hover:bg-emerald-50">
+            <i class="fa-solid fa-arrow-left text-xs"></i> হোমে ফিরুন
+          </a>
+        </div>
         
         <div class="bg-brand-greenDark text-white p-6 sm:p-10 rounded-xl relative overflow-hidden">
           
@@ -1546,6 +1589,68 @@
       });
     }
 
+    // 1b. Page Router — Donation & Membership are separate pages, everything else is Home
+    const donationSection = document.getElementById('donation');
+    const joinSection = document.getElementById('join');
+    const homeSections = [];
+    document.querySelectorAll('main > section').forEach(sec => {
+      if (sec.id !== 'donation' && sec.id !== 'join') homeSections.push(sec);
+    });
+    const homeTitle = 'একতা ইয়ুথ ফোরাম বাংলাদেশ | একতার শক্তিতে আগামীর দেশ';
+    let currentPage = 'home';
+
+    function showPage(page, anchorId) {
+      currentPage = page;
+      const isHome = page === 'home';
+      homeSections.forEach(sec => sec.classList.toggle('hidden', !isHome));
+      if (donationSection) donationSection.classList.toggle('hidden', page !== 'donation');
+      if (joinSection) joinSection.classList.toggle('hidden', page !== 'join');
+      document.title = page === 'donation'
+        ? 'অনুদান | একতা ইয়ুথ ফোরাম বাংলাদেশ'
+        : page === 'join'
+          ? 'সদস্য আবেদন | একতা ইয়ুথ ফোরাম বাংলাদেশ'
+          : homeTitle;
+      if (anchorId) {
+        const target = document.getElementById(anchorId);
+        if (target) {
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+          return;
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href === '#donation') {
+          e.preventDefault();
+          history.replaceState(null, '', '#donation');
+          showPage('donation');
+        } else if (href === '#join') {
+          e.preventDefault();
+          history.replaceState(null, '', '#join');
+          showPage('join');
+        } else if (href && href.length > 1 && currentPage !== 'home') {
+          e.preventDefault();
+          history.replaceState(null, '', href);
+          showPage('home', href.slice(1));
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#donation') showPage('donation');
+      else if (window.location.hash === '#join') showPage('join');
+      else if (currentPage !== 'home') showPage('home', window.location.hash ? window.location.hash.slice(1) : null);
+    });
+
+    // Open the right page on first load (supports shared #donation / #join links)
+    if (window.location.hash === '#donation') showPage('donation');
+    else if (window.location.hash === '#join') showPage('join');
+    else if (window.location.hash && window.location.hash.length > 1) showPage('home', window.location.hash.slice(1));
+    else showPage('home');
+
     // 2. Filter Activities
     function filterActivities(category) {
       const cards = document.querySelectorAll('.activity-card');
@@ -1871,7 +1976,10 @@
       if (viewMyCertBtn) {
         viewMyCertBtn.addEventListener('click', () => {
           if (lastGeneratedMemberId) {
-            quickVerifyCert(lastGeneratedMemberId);
+            // Certificate section lives on the Home page — go there first, then verify
+            history.replaceState(null, '', '#certificate');
+            showPage('home', 'certificate');
+            setTimeout(() => quickVerifyCert(lastGeneratedMemberId), 150);
           }
         });
       }
