@@ -1,4 +1,4 @@
-# Ekota Youth Forum Bangladesh — V3
+# Ekota Youth Forum Bangladesh
 
 Official organisation website of Ekota Youth Forum Bangladesh.
 
@@ -7,12 +7,22 @@ Live site (GitHub Pages): https://mdshohelranadev.github.io/ekota-youth-forum-ba
 ## About
 Youth volunteer organisation working on voluntary blood donation, government allowance support, drug-free sports tournaments, and food relief.
 
-## V3
-V3 replaces ALL previous code (V1 and V2) — the supplied V3 file is published same-to-same as `index.html`, with no redesign.
+## Latest update (2026-12-05)
+Built on the supplied V3 file, with the 2026-12-05 preview changes:
+
+- Top notice bar: 1 line — red "জরুরি নোটিশ" pill + notice text only.
+- Hero quote as plain text (no card, no quotation marks), with a faint blood-donation camp photo watermark behind the hero.
+- Navbar: site name in logo colours (একতা red, ইয়ুথ ফোরাম green, বাংলাদেশ red), subtitle "বাংলাদেশ • স্থাপিত : ২০১৮ • রেজি নং: XXXX" (registration number placeholder — real number to be added later), only the red "সদস্য হোন" button, wider menu spacing and scrollspy.
+- Mobile menu rebuilt as a left-side drawer (slides in like a door, backdrop, scroll locked, closes on X / backdrop / link / Escape), sitting above all other elements.
+- Footer: white background, black headings, no slogan line.
+- Impact Stats: 4 red cards with white numbers and labels.
+- Activities section: responsive filter grid on mobile and tablet.
+- Human-feel editorial polish across sections (editorial labels, roster-style management rows) — same colours, same information, same section order.
+- Brand colours only: Green #25B24C, Red #EE1D23, White, Black.
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.
 
-Note: the supplied V3 file is 8.6 MB because its 4 gallery photos were embedded at 1792×1344. They were resized to 1000px (quality 72 WebP) so the GitHub push would go through — `index.html` is now 1.5 MB, no photo, text, or feature removed. All text, sections, forms and the logo are exactly as supplied. The original 8.6 MB file is kept with the user.
+Note: the supplied V3 file is 8.6 MB because its 4 gallery photos were embedded at 1792×1344. They were resized to 1000px (quality 72 WebP) so the GitHub push would go through — `index.html` is now about 2.0 MB (the extra size vs the earlier 1.5 MB is the hero watermark photo, embedded at its original 960×553 size, plus the new changes). No photo, text, or feature removed. The original 8.6 MB file is kept with the user.
 
 ## Tech
 Single static HTML page (`index.html`) — no build step. Open it in a browser, or serve it with any static host.
