@@ -18,6 +18,7 @@ Built on the supplied V3 file, with the 2026-12-05 preview changes:
 - Impact Stats: 4 red cards with white numbers and labels.
 - Activities section: responsive filter grid on mobile and tablet.
 - Human-feel editorial polish across sections (editorial labels, roster-style management rows) — same colours, same information, same section order.
+- Management cards: name on top, পদ below the name, then description; all 6 cards fully center-aligned (avatar top-center, name, পদ, description, phone/Facebook icons all centered); profile pics enlarged to 112px on mobile / 128px on desktop.
 - Brand colours only: Green #25B24C, Red #EE1D23, White, Black.
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.
