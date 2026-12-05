@@ -26,6 +26,7 @@ Built on the supplied V3 file, with the 2026-12-05 preview changes:
 - All 10 home sections' Main Section Name + Subtitle are now center-aligned (hero & footer untouched).
 - Top notice bar: now a true single line on all screens — red "জরুরি নোটিশ" pill + notice text never wrap (fluid font size so it fits phones down to ~280px wide). Text and colours unchanged.
 - Top notice is now a breaking-news marquee: the notice text scrolls right-to-left continuously on one line in a seamless loop; the red "জরুরি নোটিশ" pill stays fixed on the left, static (no flash). Hover pauses the scroll. Text, colours and bar size unchanged.
+- Activities filter buttons are now all equal size — fixed 64px height (fits 2 lines) with text centred, so the 2-line "করোনাকালীন খাদ্য বিতরণ" button no longer grows taller than the rest. Grid layout, text, colours and filter behaviour unchanged.
 - Brand colours only: Green #25B24C, Red #EE1D23, White, Black.
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.

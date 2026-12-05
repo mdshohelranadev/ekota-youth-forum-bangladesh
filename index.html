@@ -314,15 +314,20 @@
     /* ---- Activities filter bar: even grid on mobile & tablet ----
        Layout lives in CSS (not utility classes) on purpose: filterActivities()
        rewrites each button's className when clicked, and that must never be
-       able to break the grid. Buttons are full-cell, equal height, centred. */
+       able to break the grid. All five buttons share one fixed height with
+       room for two lines of label, text centred both ways, so a label that
+       wraps to two lines ("করোনাকালীন খাদ্য বিতরণ") never makes its button
+       taller than the rest. The container stretches its rows (overriding the
+       Tailwind items-center utility) so buttons fill their grid cell. */
+    #activities .activities-filters { align-items: stretch; }
     #activities .activities-filters .filter-btn {
       display: flex; align-items: center; justify-content: center;
-      text-align: center; line-height: 1.45; min-height: 48px;
+      text-align: center; line-height: 1.45; height: 64px;
     }
     @media (max-width: 1023.98px) {
       /* Phone: "সবগুলো উদ্যোগ" full width on top, then a tidy 2 × 2 grid */
       #activities .activities-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #activities .activities-filters .filter-btn { width: 100%; height: 100%; }
+      #activities .activities-filters .filter-btn { width: 100%; }
       #activities .activities-filters .filter-btn:first-child { grid-column: 1 / -1; }
     }
     @media (min-width: 640px) and (max-width: 1023.98px) {
