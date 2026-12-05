@@ -25,6 +25,7 @@ Built on the supplied V3 file, with the 2026-12-05 preview changes:
 - Impact Stats: the 4 red cards now have equal height and width with identical number and label sizes (labels have a fixed 2-line height, so the 2-line label no longer makes its card taller).
 - All 10 home sections' Main Section Name + Subtitle are now center-aligned (hero & footer untouched).
 - Top notice bar: now a true single line on all screens — red "জরুরি নোটিশ" pill + notice text never wrap (fluid font size so it fits phones down to ~280px wide). Text and colours unchanged.
+- Top notice is now a breaking-news marquee: the notice text scrolls right-to-left continuously on one line in a seamless loop; the red "জরুরি নোটিশ" pill stays fixed on the left, static (no flash). Hover pauses the scroll. Text, colours and bar size unchanged.
 - Brand colours only: Green #25B24C, Red #EE1D23, White, Black.
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.
