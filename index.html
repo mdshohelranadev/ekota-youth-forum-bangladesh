@@ -345,6 +345,65 @@
        it must not pick up the card hover lift that targets .grid children */
     #social-proof .trust-strip > div { transition: none; }
     #social-proof .trust-strip > div:hover { transform: none; box-shadow: none; }
+
+    /* ---- Certificate: fixed 16:9 landscape frame ----
+       The verified certificate always renders as a 16:9 landscape card.
+       Every size inside is in cqw (1% of the card's own width) so the whole
+       composition — logo, wording, certificate number, signature — scales
+       proportionally at any screen width, like a printed certificate
+       photographed at different sizes. Colours and wording are unchanged. */
+    .cert-frame {
+      container-type: inline-size;
+      aspect-ratio: 16 / 9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1cqw;
+      padding: 2.6cqw 5.5cqw;
+      background: #F7FBF7;
+      border: max(5px, .85cqw) double #25B24C;
+      border-radius: max(8px, 1.25cqw);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .cert-corner { position: absolute; width: 4cqw; height: 4cqw; }
+    .cert-corner-tl { top: 1.5cqw; left: 1.5cqw; border-top: .5cqw solid #EE1D23; border-left: .5cqw solid #EE1D23; border-top-left-radius: 1.1cqw; }
+    .cert-corner-tr { top: 1.5cqw; right: 1.5cqw; border-top: .5cqw solid #EE1D23; border-right: .5cqw solid #EE1D23; border-top-right-radius: 1.1cqw; }
+    .cert-corner-bl { bottom: 1.5cqw; left: 1.5cqw; border-bottom: .5cqw solid #EE1D23; border-left: .5cqw solid #EE1D23; border-bottom-left-radius: 1.1cqw; }
+    .cert-corner-br { bottom: 1.5cqw; right: 1.5cqw; border-bottom: .5cqw solid #EE1D23; border-right: .5cqw solid #EE1D23; border-bottom-right-radius: 1.1cqw; }
+    .cert-logo { width: 7.2cqw; height: 7.2cqw; flex: none; }
+    .cert-kicker { font-size: 1.7cqw; line-height: 1.5; font-weight: 600; color: #C11116; }
+    .cert-org { font-size: 3.3cqw; line-height: 1.45; font-weight: 600; color: #166B31; }
+    .cert-no { font-size: 1.7cqw; line-height: 1.5; color: #3D3D3D; }
+    .cert-no span { font-weight: 600; color: #262626; }
+    .cert-body { width: 100%; padding: 1.2cqw 0; border-top: 1px solid rgba(178,226,188,.8); border-bottom: 1px solid rgba(178,226,188,.8); }
+    .cert-intro { font-size: 1.75cqw; line-height: 1.5; color: #555555; }
+    .cert-name { font-size: 3.9cqw; line-height: 1.45; font-weight: 600; color: #171717; margin: .4cqw 0; }
+    .cert-desc { font-size: 1.9cqw; line-height: 1.55; color: #3D3D3D; max-width: 70cqw; margin: 0 auto; }
+    .cert-desc span { font-weight: 600; color: #166B31; }
+    .cert-foot { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 4cqw; font-size: 1.7cqw; line-height: 1.5; color: #555555; }
+    .cert-foot > div { flex: 1 1 0; min-width: 0; }
+    .cert-foot > div:first-child { text-align: left; }
+    .cert-foot > div:last-child { text-align: right; }
+    .cert-flabel { font-weight: 600; color: #262626; }
+    .cert-sign-line { display: inline-block; border-top: 1px solid #9A9A9A; padding: .5cqw 1cqw 0; font-weight: 600; color: #262626; white-space: nowrap; }
+
+    /* ---- Certificate-only BN / EN switch (the rest of the site stays Bangla) ---- */
+    .cert-lang-bar { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; margin-bottom: .85rem; }
+    .cert-lang-label { font-size: .8rem; font-weight: 600; color: #555555; }
+    .cert-lang-switch { display: inline-flex; border: 1px solid #CBD5E1; border-radius: 999px; overflow: hidden; background: #fff; }
+    .cert-lang-btn { padding: .38rem .95rem; font-size: .8rem; font-weight: 700; letter-spacing: .05em; line-height: 1.2; color: #475569; background: transparent; border: 0; cursor: pointer; }
+    .cert-lang-btn.is-active { background: #25B24C; color: #fff; }
+
+    /* ---- Print: only the certificate, landscape, keeping its 16:9 frame ---- */
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body > *:not(main) { display: none !important; }
+      main > section:not(#certificate) { display: none !important; }
+      #certificate { padding: 0 !important; border: 0 !important; background: #fff !important; }
+      #certificate .max-w-5xl { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      #certificate .max-w-5xl > *:not(#cert-result-box) { display: none !important; }
+      .cert-actions { display: none !important; }
+      .cert-lang-bar { display: none !important; }
+      .cert-frame { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-brand-red selection:text-white flex flex-col min-h-screen">
@@ -548,10 +607,10 @@
             </p>
 
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <a href="#activities" class="btn-danger px-7 py-3.5">
+              <a href="#activities" class="btn-danger w-full sm:w-72 h-14 px-6 text-base sm:text-lg">
                 <i class="fa-solid fa-layer-group"></i> আমাদের কার্যক্রম দেখুন
               </a>
-              <a href="#join" class="btn-glass px-7 py-3.5">
+              <a href="#join" class="btn-glass w-full sm:w-72 h-14 px-6 text-base sm:text-lg">
                 সদস্য হতে আবেদন করুন
               </a>
             </div>
@@ -602,21 +661,21 @@
 
         <!-- Impact Numbers Counter -->
         <div class="mt-16 pt-10 border-t border-emerald-800/80 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition">
+          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition flex flex-col items-center justify-center h-full">
             <p class="text-3xl sm:text-4xl font-semibold text-white">২০১৮</p>
-            <p class="text-xs sm:text-sm text-white font-semibold mt-1">যাত্রার সূচনা সাল</p>
+            <p class="text-xs sm:text-sm text-white font-semibold mt-1 h-8 sm:h-10 flex items-center justify-center">যাত্রার সূচনা সাল</p>
           </div>
-          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition">
+          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition flex flex-col items-center justify-center h-full">
             <p class="text-3xl sm:text-4xl font-semibold text-white">১০,০০০+</p>
-            <p class="text-xs sm:text-sm text-white font-semibold mt-1">খাবার ও ত্রাণ সহায়তা প্রাপ্ত</p>
+            <p class="text-xs sm:text-sm text-white font-semibold mt-1 h-8 sm:h-10 flex items-center justify-center">খাবার ও ত্রাণ সহায়তা প্রাপ্ত</p>
           </div>
-          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition">
+          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition flex flex-col items-center justify-center h-full">
             <p class="text-3xl sm:text-4xl font-semibold text-white">১,২০০+</p>
-            <p class="text-xs sm:text-sm text-white font-semibold mt-1">ব্যাগ রক্ত সংগৃহীত ও দান</p>
+            <p class="text-xs sm:text-sm text-white font-semibold mt-1 h-8 sm:h-10 flex items-center justify-center">ব্যাগ রক্ত সংগৃহীত ও দান</p>
           </div>
-          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition">
+          <div class="bg-[#EE1D23] p-5 rounded-xl border border-white/15 transition flex flex-col items-center justify-center h-full">
             <p class="text-3xl sm:text-4xl font-semibold text-white">৫,০০০+</p>
-            <p class="text-xs sm:text-sm text-white font-semibold mt-1">ভাতা সংক্রান্ত ডাটা প্রণয়ন</p>
+            <p class="text-xs sm:text-sm text-white font-semibold mt-1 h-8 sm:h-10 flex items-center justify-center">ভাতা সংক্রান্ত ডাটা প্রণয়ন</p>
           </div>
         </div>
 
@@ -627,7 +686,7 @@
     <section id="mission" class="py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-3xl mb-12 space-y-3">
+        <div class="max-w-3xl mx-auto text-center mb-12 space-y-3">
           <span class="sec-label text-brand-greenText font-semibold text-xs sm:text-sm">
             লক্ষ্য ও আদর্শ
           </span>
@@ -903,7 +962,7 @@
     <section id="pillars" class="py-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-2xl mb-12">
+        <div class="max-w-2xl mx-auto text-center mb-12">
           <span class="sec-label text-brand-greenText font-semibold text-xs">সংগঠনের মূলনীতি</span>
           <h2 class="text-3xl font-semibold text-slate-900 mt-3">যে তিনিটি স্তম্ভে দাঁড়িয়ে একতা ইয়ুথ ফোরাম</h2>
         </div>
@@ -974,7 +1033,7 @@
     <section id="management" class="py-20 bg-white border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-3xl mb-12 space-y-3">
+        <div class="max-w-3xl mx-auto text-center mb-12 space-y-3">
           <span class="sec-label text-brand-greenText font-semibold text-xs sm:text-sm">
             নেতৃত্ব ও পরিচালনা
           </span>
@@ -1217,43 +1276,47 @@
 
         <!-- Certificate Preview Card -->
         <div id="cert-result-box" class="hidden">
-          <div class="bg-[#F7FBF7] border-8 border-double border-brand-green rounded-xl p-6 sm:p-10 relative overflow-hidden text-center">
-            <div class="absolute top-3 left-3 w-10 h-10 border-t-4 border-l-4 border-red-500 rounded-tl-xl"></div>
-            <div class="absolute top-3 right-3 w-10 h-10 border-t-4 border-r-4 border-red-500 rounded-tr-xl"></div>
-            <div class="absolute bottom-3 left-3 w-10 h-10 border-b-4 border-l-4 border-red-500 rounded-bl-xl"></div>
-            <div class="absolute bottom-3 right-3 w-10 h-10 border-b-4 border-r-4 border-red-500 rounded-br-xl"></div>
+          <!-- Certificate-only language switch: BN default, EN on demand.
+               Only the certificate wording changes — the site stays Bangla. -->
+          <div class="cert-lang-bar">
+            <span class="cert-lang-label"><i class="fa-solid fa-language"></i> সার্টিফিকেটের ভাষা</span>
+            <div class="cert-lang-switch" role="group" aria-label="Certificate language">
+              <button type="button" id="cert-lang-bn" class="cert-lang-btn is-active" aria-pressed="true">BN</button>
+              <button type="button" id="cert-lang-en" class="cert-lang-btn" aria-pressed="false">EN</button>
+            </div>
+          </div>
+          <div class="cert-frame">
+            <div class="cert-corner cert-corner-tl"></div>
+            <div class="cert-corner cert-corner-tr"></div>
+            <div class="cert-corner cert-corner-bl"></div>
+            <div class="cert-corner cert-corner-br"></div>
 
-            <div class="w-20 h-20 mx-auto mb-3">
+            <div class="cert-logo">
               <svg class="w-full h-full"><use href="#eyf-official-logo" /></svg>
             </div>
-            <p class="text-xs font-semibold  text-brand-redDark">সার্টিফিকেট অব অ্যাপ্রিসিয়েশন • ভেরিফায়েড</p>
-            <h3 class="text-2xl sm:text-3xl font-semibold text-brand-greenText mt-1">একতা ইয়ুথ ফোরাম বাংলাদেশ</h3>
-            <p class="text-xs text-slate-700 mt-1">সার্টিফিকেট নং: <span id="cert-show-id" class="font-semibold text-slate-800"></span></p>
+            <p class="cert-kicker" id="cert-kicker">সার্টিফিকেট অব অ্যাপ্রিসিয়েশন • ভেরিফায়েড</p>
+            <h3 class="cert-org" id="cert-org-name">একতা ইয়ুথ ফোরাম বাংলাদেশ</h3>
+            <p class="cert-no"><span id="cert-no-label" style="font-weight:400;color:#3D3D3D">সার্টিফিকেট নং:</span> <span id="cert-show-id"></span></p>
 
-            <div class="my-6 py-4 border-y border-emerald-200/80">
-              <p class="text-sm text-slate-600">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,</p>
-              <h4 id="cert-show-name" class="text-2xl sm:text-4xl font-semibold text-slate-900 my-2"></h4>
-              <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto leading-relaxed">
-                <span id="cert-show-role" class="font-semibold text-brand-greenText"></span> হিসেবে মানবিক সেবা, রক্তদান ও সামাজিক উন্নয়নে অসামান্য অবদান রেখেছেন। আমরা তাঁর উজ্জ্বল ভবিষ্যৎ কামনা করি।
-              </p>
+            <div class="cert-body">
+              <p class="cert-intro" id="cert-intro">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,</p>
+              <h4 id="cert-show-name" class="cert-name"></h4>
+              <p class="cert-desc"><span id="cert-show-role"></span><span id="cert-desc-tail" style="font-weight:400;color:#3D3D3D"> হিসেবে মানবিক সেবা, রক্তদান ও সামাজিক উন্নয়নে অসামান্য অবদান রেখেছেন। আমরা তাঁর উজ্জ্বল ভবিষ্যৎ কামনা করি।</span></p>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-xs text-slate-600">
+            <div class="cert-foot">
               <div>
-                <p class="font-semibold text-slate-800">ইস্যু তারিখ</p>
+                <p class="cert-flabel" id="cert-date-label">ইস্যু তারিখ</p>
                 <p id="cert-show-date"></p>
               </div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-100 text-brand-greenText font-semibold">
-                <i class="fa-solid fa-circle-check"></i> ডিজিটালি যাচাইকৃত
-              </div>
               <div>
-                <p class="font-semibold text-slate-800 border-t border-slate-400 pt-1 px-4">সভাপতি ও সাধারণ সম্পাদক</p>
-                <p>একতা ইয়ুথ ফোরাম বাংলাদেশ</p>
+                <p class="cert-sign-line" id="cert-sign-line">সভাপতি ও সাধারণ সম্পাদক</p>
+                <p id="cert-foot-org">একতা ইয়ুথ ফোরাম বাংলাদেশ</p>
               </div>
             </div>
           </div>
 
-          <div class="mt-4 text-center">
+          <div class="cert-actions mt-4 text-center">
             <button type="button" onclick="window.print()" class="btn-dark px-6 py-2.5 text-sm">
               <i class="fa-solid fa-print"></i> সার্টিফিকেট প্রিন্ট / পিডিএফ সংরক্ষণ
             </button>
@@ -1654,7 +1717,7 @@
     <section id="contact" class="py-16 bg-slate-100 border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-2xl mb-10">
+        <div class="max-w-2xl mx-auto text-center mb-10">
           <span class="sec-label text-brand-greenText font-semibold text-xs">যোগাযোগের তথ্য</span>
           <h2 class="text-3xl font-semibold text-slate-900 mt-2">আমাদের সাথে সরাসরি যোগাযোগ করুন</h2>
         </div>
@@ -2209,10 +2272,56 @@
 
     let lastVerifiedCertId = '';
 
+    // Certificate-only language: 'bn' by default. This is deliberately NOT
+    // the site language — the BN / EN switch beside the certificate changes
+    // only the certificate's own wording; layout, colours and format stay
+    // identical, and the rest of the site remains Bangla.
+    let certLang = 'bn';
+    const CERT_TEXT = {
+      bn: {
+        kicker: 'সার্টিফিকেট অব অ্যাপ্রিসিয়েশন • ভেরিফায়েড',
+        org: 'একতা ইয়ুথ ফোরাম বাংলাদেশ',
+        noLabel: 'সার্টিফিকেট নং:',
+        intro: 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,',
+        descTail: ' হিসেবে মানবিক সেবা, রক্তদান ও সামাজিক উন্নয়নে অসামান্য অবদান রেখেছেন। আমরা তাঁর উজ্জ্বল ভবিষ্যৎ কামনা করি।',
+        dateLabel: 'ইস্যু তারিখ',
+        signLine: 'সভাপতি ও সাধারণ সম্পাদক'
+      },
+      en: {
+        kicker: 'Certificate of Appreciation • Verified',
+        org: 'Ekota Youth Forum Bangladesh',
+        noLabel: 'Certificate No:',
+        intro: 'This is to certify that,',
+        descTail: ' has made outstanding contributions to humanitarian service, blood donation and social development. We wish them a bright future.',
+        dateLabel: 'Issue Date',
+        signLine: 'President & General Secretary'
+      }
+    };
+
+    function setCertLang(lang) {
+      certLang = lang === 'en' ? 'en' : 'bn';
+      const t = CERT_TEXT[certLang];
+      document.getElementById('cert-kicker').textContent = t.kicker;
+      document.getElementById('cert-org-name').textContent = t.org;
+      document.getElementById('cert-no-label').textContent = t.noLabel;
+      document.getElementById('cert-intro').textContent = t.intro;
+      document.getElementById('cert-desc-tail').textContent = t.descTail;
+      document.getElementById('cert-date-label').textContent = t.dateLabel;
+      document.getElementById('cert-sign-line').textContent = t.signLine;
+      document.getElementById('cert-foot-org').textContent = t.org;
+      const bnBtn = document.getElementById('cert-lang-bn');
+      const enBtn = document.getElementById('cert-lang-en');
+      bnBtn.classList.toggle('is-active', certLang === 'bn');
+      enBtn.classList.toggle('is-active', certLang === 'en');
+      bnBtn.setAttribute('aria-pressed', certLang === 'bn' ? 'true' : 'false');
+      enBtn.setAttribute('aria-pressed', certLang === 'en' ? 'true' : 'false');
+      renderCertResult();
+    }
+
     function renderCertResult() {
       const record = certificateDB[lastVerifiedCertId];
       if (!record) return;
-      const en = currentLang === 'en';
+      const en = certLang === 'en';
       document.getElementById('cert-show-id').textContent = lastVerifiedCertId;
       document.getElementById('cert-show-name').textContent = en && record.nameEn ? record.nameEn : record.name;
       document.getElementById('cert-show-role').textContent = en && record.roleEn ? record.roleEn : record.role;
@@ -2252,6 +2361,11 @@
         verifyCertificateById(inputVal);
       });
     }
+
+    const certLangBnBtn = document.getElementById('cert-lang-bn');
+    const certLangEnBtn = document.getElementById('cert-lang-en');
+    if (certLangBnBtn) certLangBnBtn.addEventListener('click', () => setCertLang('bn'));
+    if (certLangEnBtn) certLangEnBtn.addEventListener('click', () => setCertLang('en'));
 
     // 8. Donation Number Copy (Uses execCommand for iFrame compatibility) & Form
     function copyDonationNumber(number, methodName) {

@@ -20,6 +20,10 @@ Built on the supplied V3 file, with the 2026-12-05 preview changes:
 - Human-feel editorial polish across sections (editorial labels, roster-style management rows) — same colours, same information, same section order.
 - Management cards: name on top, পদ below the name, then description; all 6 cards fully center-aligned (avatar top-center, name, পদ, description, phone/Facebook icons all centered); profile pics enlarged to 112px on mobile / 128px on desktop.
 - Fonts: Noto Sans Bengali is now the primary font for the whole site (letters and digits — its digits are much easier to read than Hind Siliguri's curly ones), Hind Siliguri kept as fallback. Both fonts are self-hosted: the 10 woff2 files are embedded directly in `index.html` as data URIs, so the site no longer depends on Google Fonts and Bengali text renders correctly even on slow networks. No text, values, colours or layout changed.
+- Certificate: now a fixed 16:9 landscape frame (scales with width, prints landscape-only); the "ডিজিটাল যাচাইকৃত" badge was removed from inside the certificate; footer is now 2 blocks (ইস্যু তারিখ left, signature right, on one line). A small BN/EN switch above the verified certificate lets the user take the certificate in Bangla or English — format identical, prints in the selected language; the rest of the site stays Bangla.
+- Hero buttons (লাল "আমাদের কার্যক্রম দেখুন" + glass "সদস্য হতে আবেদন করুন") are now identical in size — 56px high, full-width on mobile / 288px each on tablet/desktop, same text size.
+- Impact Stats: the 4 red cards now have equal height and width with identical number and label sizes (labels have a fixed 2-line height, so the 2-line label no longer makes its card taller).
+- All 10 home sections' Main Section Name + Subtitle are now center-aligned (hero & footer untouched).
 - Brand colours only: Green #25B24C, Red #EE1D23, White, Black.
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.
