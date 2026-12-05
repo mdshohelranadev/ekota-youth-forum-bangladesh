@@ -24,6 +24,7 @@ Built on the supplied V3 file, with the 2026-12-05 preview changes:
 - Hero buttons (লাল "আমাদের কার্যক্রম দেখুন" + glass "সদস্য হতে আবেদন করুন") are now identical in size — 56px high, full-width on mobile / 288px each on tablet/desktop, same text size.
 - Impact Stats: the 4 red cards now have equal height and width with identical number and label sizes (labels have a fixed 2-line height, so the 2-line label no longer makes its card taller).
 - All 10 home sections' Main Section Name + Subtitle are now center-aligned (hero & footer untouched).
+- Top notice bar: now a true single line on all screens — red "জরুরি নোটিশ" pill + notice text never wrap (fluid font size so it fits phones down to ~280px wide). Text and colours unchanged.
 - Brand colours only: Green #25B24C, Red #EE1D23, White, Black.
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.
