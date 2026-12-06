@@ -12,7 +12,7 @@ Built on the supplied V3 file, with the 2026-12-05 preview changes:
 
 - Top notice bar: 1 line — red "জরুরি নোটিশ" pill + notice text only.
 - Hero quote as plain text (no card, no quotation marks), with a faint blood-donation camp photo watermark behind the hero.
-- Navbar: site name in logo colours (একতা green, ইয়ুথ ফোরাম red, বাংলাদেশ green), subtitle "বাংলাদেশ • স্থাপিত : ২০১৮ • রেজি নং: XXXX" (registration number placeholder — real number to be added later), only the red "সদস্য হোন" button, wider menu spacing and scrollspy. (Navbar name colours were swapped back to green-red-green on 2026-12-06 — desktop header and mobile drawer both.)
+- Navbar: site name in logo colours (একতা green, ইয়ুথ ফোরাম red, বাংলাদেশ green), subtitle "স্থাপিত : ২০১৮ • রেজি নং: XXXX" (the leading "বাংলাদেশ •" was removed from the navbar subtitle on 2026-12-06 — desktop header and mobile drawer both; the footer subtitle "বাংলাদেশ • স্থাপিত : ২০১৮" is unchanged; registration number placeholder — real number to be added later), only the red "সদস্য হোন" button, wider menu spacing and scrollspy. (Navbar name colours were swapped back to green-red-green on 2026-12-06 — desktop header and mobile drawer both.)
 - Mobile menu rebuilt as a left-side drawer (slides in like a door, backdrop, scroll locked, closes on X / backdrop / link / Escape), sitting above all other elements.
 - Footer: white background, black headings, no slogan line.
 - Impact Stats: 4 red cards with white numbers and labels.
