@@ -232,6 +232,14 @@
     .btn-outline:hover { background: #EDF8EF; }
     .btn-glass { background: rgba(255,255,255,.12); color: #FFFFFF; border-color: rgba(255,255,255,.45); }
     .btn-glass:hover { background: rgba(255,255,255,.22); }
+    /* ---- Hero buttons only: denser glass fill + strong border so the glass
+       button stays readable over the watermark. No glow / shadow behind
+       either hero button (size, text and colours unchanged; other
+       .btn-danger/.btn-glass uses unaffected) ---- */
+    #home .btn-danger { box-shadow: none; }
+    #home .btn-danger:hover { box-shadow: none; }
+    #home .btn-glass { background: rgba(255,255,255,.3); border-color: rgba(255,255,255,.9); box-shadow: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    #home .btn-glass:hover { background: rgba(255,255,255,.4); border-color: #FFFFFF; }
     .btn-light { background: #FFFFFF; color: var(--eyf-ink); border-color: #FFFFFF; }
     .btn-light:hover { background: #EDF8EF; }
     .btn-neutral { background: #EFEFEF; color: var(--eyf-ink); }
@@ -734,7 +742,7 @@
                 <i class="fa-solid fa-layer-group"></i> আমাদের কার্যক্রম দেখুন
               </a>
               <a href="#join" class="btn-glass w-full sm:w-72 h-14 px-6 text-base sm:text-lg">
-                সদস্য হতে আবেদন করুন
+                <i class="fa-solid fa-user-pen" aria-hidden="true"></i> সদস্য হতে আবেদন করুন
               </a>
             </div>
           </div>
