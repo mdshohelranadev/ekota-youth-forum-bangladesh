@@ -486,6 +486,74 @@
     .notice-new { display: inline-flex; align-items: center; padding: 0.08rem 0.7rem; border-radius: 999px; background: var(--eyf-red); color: #FFFFFF; font-size: 0.78rem; font-weight: 700; line-height: 1.5; }
     .notice-chev { flex: 0 0 auto; color: #9A9A9A; margin-top: 0.45rem; font-size: 0.85rem; }
 
+    /* ---- Blood donor registration page: professional form system ----
+       Scoped entirely to #blood-donor, so the Membership form and every
+       other page keep their existing styles untouched. Same brand tokens
+       as the rest of the site: the red family is this page's accent, green
+       carries the privacy / success cues, white cards, black-family text.
+       Fields stack full-width on phones and pair into two columns from
+       sm up (the grids in the markup carry sm:grid-cols-2). */
+    #blood-donor .donor-panel { box-shadow: 0 22px 48px rgba(15,23,42,.12); }
+    #blood-donor .d-label {
+      display: block; font-size: .875rem; font-weight: 600; line-height: 1.6;
+      color: #262626; margin-bottom: .5rem;
+    }
+    #blood-donor .d-wrap { position: relative; }
+    #blood-donor .d-wrap > i {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      color: #9A9A9A; font-size: .9rem; pointer-events: none;
+      transition: color .18s var(--eyf-ease);
+    }
+    #blood-donor .d-wrap:focus-within > i { color: var(--eyf-red-dark); }
+    #blood-donor .d-wrap > i.d-chev { left: auto; right: 1rem; font-size: .72rem; }
+    #blood-donor .d-input {
+      width: 100%; padding: .8rem 1rem; border-radius: .65rem;
+      border: 1px solid #CFCFCF; background: #FFFFFF; color: #171717;
+      font-size: .925rem; line-height: 1.6;
+    }
+    #blood-donor .d-input.has-icon { padding-left: 2.7rem; }
+    #blood-donor .d-input:hover { border-color: #9A9A9A; }
+    #blood-donor .d-input:focus {
+      outline: none; border-color: var(--eyf-red-dark);
+      box-shadow: 0 0 0 4px rgba(238,29,35,.13);
+    }
+    #blood-donor select.d-input { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; cursor: pointer; }
+    #blood-donor input[type="date"].d-input { min-height: 3.35rem; }
+    /* Ready-to-donate choices read as selectable cards, not bare radios */
+    #blood-donor .d-radio {
+      display: flex; align-items: center; gap: .6rem; flex: 1 1 9.5rem;
+      padding: .78rem 1rem; border: 1px solid #CFCFCF; border-radius: .65rem;
+      background: #FFFFFF; font-size: .925rem; color: #3D3D3D; cursor: pointer;
+      transition: border-color .18s var(--eyf-ease), background-color .18s var(--eyf-ease), box-shadow .18s var(--eyf-ease);
+    }
+    #blood-donor .d-radio:hover { border-color: #F26064; }
+    #blood-donor .d-radio:has(input:checked) {
+      border-color: var(--eyf-red-dark); background: #FEF2F2;
+      box-shadow: 0 0 0 3px rgba(238,29,35,.10); color: #171717; font-weight: 600;
+    }
+    #blood-donor .d-radio input { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; accent-color: #C11116; cursor: pointer; }
+    /* Photo upload dropzone + privacy note */
+    #blood-donor .d-upload {
+      background: #FEF2F2; border: 1.5px dashed rgba(238,29,35,.45);
+      border-radius: .9rem; padding: 1.25rem;
+    }
+    #blood-donor .d-privacy {
+      display: flex; align-items: flex-start; gap: .6rem;
+      background: #EDF8EF; border: 1px solid #B2E2BC; border-radius: .75rem;
+      padding: .85rem 1rem; font-size: .8rem; line-height: 1.7; color: #3D3D3D;
+    }
+    #blood-donor .donor-submit { padding-top: 1rem; padding-bottom: 1rem; font-size: 1rem; border-radius: .75rem; }
+    /* Success receipt: ruled rows inside the summary box */
+    #donor-success .d-rows > p { padding: .55rem 0; border-bottom: 1px dashed #FACACA; }
+    #donor-success .d-rows > p:first-child { padding-top: 0; }
+    #donor-success .d-rows > p:last-child { border-bottom: 0; padding-bottom: 0; }
+    #donor-success .d-done {
+      width: 4rem; height: 4rem; border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--eyf-green); color: #FFFFFF; font-size: 1.7rem;
+      box-shadow: 0 10px 22px rgba(37,178,76,.28);
+    }
+
     /* ---- Print: only the certificate, on A4 landscape, filling the page ---- */
     @media print {
       @page { size: A4 landscape; margin: 0; }
@@ -1105,9 +1173,19 @@
           <!-- Cards rendered by JS -->
         </div>
 
-        <div class="mt-10 text-center">
-          <a href="tel:+8801617888120" class="btn-danger px-7 py-3.5">
-            <i class="fa-solid fa-phone-volume"></i> জরুরি রক্তের জন্য কল করুন: ০১৬১৭৮৮৮১২০
+        <!-- Two equal-size action cards: emergency call + donor registration -->
+        <div class="mt-10 max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+          <a href="tel:+8801617888120" class="btn-danger w-full h-full flex flex-col items-center justify-center text-center gap-2 px-6 py-7 sm:py-8 rounded-xl">
+            <span class="flex items-center justify-center gap-2 text-base sm:text-lg font-semibold leading-snug">
+              <i class="fa-solid fa-phone-volume"></i> জরুরী রক্তের জন্য কল করুন
+            </span>
+            <span class="text-xl sm:text-2xl font-bold tracking-wide" dir="ltr">01617888120</span>
+          </a>
+          <a href="#blood-donor" class="btn-primary w-full h-full flex flex-col items-center justify-center text-center gap-2 px-6 py-7 sm:py-8 rounded-xl">
+            <span class="flex items-center justify-center gap-2 text-base sm:text-lg font-semibold leading-snug">
+              <i class="fa-solid fa-droplet"></i> রক্তদাতা হিসাবে নিবন্ধন করুন
+            </span>
+            <span class="text-sm sm:text-base font-medium opacity-90">ফরম পূরণ করে রক্তদাতা হোন</span>
           </a>
         </div>
 
@@ -1372,10 +1450,15 @@
       </div>
     </section>
 
-    <!-- ================= CERTIFICATE VERIFICATION & PREVIEW ================= -->
+    <!-- ================= CERTIFICATE PAGE (separate page view — verification & preview) ================= -->
     <section id="certificate" class="py-20 bg-white border-t border-slate-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+        <div class="mb-10">
+          <a href="#home" class="back-home-link bg-white border border-slate-300 text-slate-700 hover:bg-emerald-50 hover:text-brand-greenText">
+            <i class="fa-solid fa-arrow-left text-xs"></i> হোমে ফিরুন
+          </a>
+        </div>
+
         <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <span class="sec-label text-red-700 font-semibold text-xs sm:text-sm">
             <i class="fa-solid fa-certificate"></i> অফিশিয়াল সনদপত্র
@@ -1767,6 +1850,151 @@
       </div>
     </section>
 
+    <!-- ================= BLOOD DONOR REGISTRATION PAGE (separate page view) =================
+         Donor data is ADMIN-ONLY: this form never feeds any public list or
+         directory — the blood section keeps showing group-wise counts only,
+         and the success receipt below deliberately omits the mobile number. -->
+    <section id="blood-donor" class="py-20 bg-[#FEF2F2] border-t border-red-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="donor-panel bg-white text-slate-800 p-5 sm:p-10 rounded-xl border border-red-100 relative overflow-hidden">
+
+          <!-- Donor Registration Form (separate from the Membership form) -->
+          <form id="blood-donor-form" class="relative z-10 space-y-6 text-slate-800">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-full-name" class="d-label">পূর্ণ নাম <span class="text-brand-redDark">*</span></label>
+                <div class="d-wrap">
+                  <i class="fa-solid fa-user" aria-hidden="true"></i>
+                  <input type="text" id="donor-full-name" required placeholder="যেমন: মো: আরিফুল ইসলাম" class="d-input has-icon">
+                </div>
+              </div>
+
+              <div>
+                <label for="donor-mobile" class="d-label">সচল মোবাইল নম্বর <span class="text-brand-redDark">*</span></label>
+                <div class="d-wrap">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                  <input type="tel" id="donor-mobile" required placeholder="যেমন: ০১৬১৭৮৮৮১২০" class="d-input has-icon">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-blood-group" class="d-label">রক্তের গ্রুপ (Blood Group) <span class="text-brand-redDark">*</span></label>
+                <div class="d-wrap">
+                  <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+                  <select id="donor-blood-group" required class="d-input has-icon">
+                    <option value="">নির্বাচন করুন</option>
+                    <option value="A+">A Positive (A+)</option>
+                    <option value="A-">A Negative (A-)</option>
+                    <option value="B+">B Positive (B+)</option>
+                    <option value="B-">B Negative (B-)</option>
+                    <option value="O+">O Positive (O+)</option>
+                    <option value="O-">O Negative (O-)</option>
+                    <option value="AB+">AB Positive (AB+)</option>
+                    <option value="AB-">AB Negative (AB-)</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down d-chev" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <div>
+                <label for="donor-district" class="d-label">জেলা <span class="text-brand-redDark">*</span></label>
+                <div class="d-wrap">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <input type="text" id="donor-district" required placeholder="যেমন: ঢাকা" class="d-input has-icon">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="donor-address" class="d-label">বর্তমান ঠিকানা / এলাকা <span class="text-brand-redDark">*</span></label>
+              <div class="d-wrap">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <input type="text" id="donor-address" required placeholder="গ্রাম/মহল্লা, থানা" class="d-input has-icon">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-last-donation" class="d-label">শেষ রক্তদানের তারিখ</label>
+                <input type="date" id="donor-last-donation" class="d-input">
+                <p class="text-xs text-slate-500 mt-1.5">আগে রক্ত না দিয়ে থাকলে খালি রাখুন।</p>
+              </div>
+
+              <div>
+                <span class="d-label">জরুরি প্রয়োজনে রক্ত দিতে প্রস্তুত আছেন কিনা?</span>
+                <div class="flex flex-wrap gap-3">
+                  <label class="d-radio">
+                    <input type="radio" name="donor-ready" value="হ্যাঁ" checked> হ্যাঁ, প্রস্তুত আছি
+                  </label>
+                  <label class="d-radio">
+                    <input type="radio" name="donor-ready" value="না"> এখন নয়
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Photo Upload with Live Preview (photo is NOT compulsory for donors) -->
+            <div class="d-upload flex flex-col sm:flex-row items-center gap-5">
+              <div class="w-24 h-24 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+                <img id="donor-photo-preview-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuCmm+CmrOCmvyI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFREY4RUYiLz4KICA8Y2lyY2xlIGN4PSIzMjIiIGN5PSI2MiIgcj0iMjQiIGZpbGw9IiNEN0YwREMiLz4KICA8cGF0aCBkPSJNNDAgMjQ2IEwxNTAgMTQwIEwyMTYgMjA0IEwyNjggMTU2IEwzNjAgMjQ2IFoiIGZpbGw9IiNCMkUyQkMiLz4KICA8cmVjdCB4PSIxNzYiIHk9Ijk2IiB3aWR0aD0iNDgiIGhlaWdodD0iMzgiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiM0REMzNkIiIHN0cm9rZS13aWR0aD0iNiIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjExNSIgcj0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNERDMzZCIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cGF0aCBkPSJNMTg4IDk2IHYtOCBhNiA2IDAgMCAxIDYtNiBoMTIgYTYgNiAwIDAgMSA2IDYgdjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzREQzM2QiIgc3Ryb2tlLXdpZHRoPSI2Ii8+Cjwvc3ZnPgo=" alt="ছবি প্রিভিউ" class="hidden w-full h-full object-cover">
+                <div id="donor-photo-placeholder" class="text-center text-slate-600 p-2">
+                  <i class="fa-solid fa-camera text-2xl mb-1"></i>
+                  <span class="block text-xs font-semibold">ছবি ঐচ্ছিক</span>
+                </div>
+              </div>
+              <div class="flex-grow text-center sm:text-left">
+                <label for="donor-photo" class="block text-sm font-semibold text-slate-800 mb-1">
+                  আপনার ছবি আপলোড করুন <span class="text-slate-500 font-medium">(ঐচ্ছিক — বাধ্যতামূলক নয়)</span>
+                </label>
+                <p class="text-xs text-slate-700 mb-2.5">চাইলে সাম্প্রতিক একটি ছবি দিন (JPG/PNG)। ছবি না দিলেও নিবন্ধন সম্পন্ন হবে।</p>
+                <input type="file" id="donor-photo" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-redDark file:text-white hover:file:bg-brand-red cursor-pointer">
+              </div>
+            </div>
+
+            <p class="d-privacy">
+              <i class="fa-solid fa-lock mt-1 text-brand-greenText"></i>
+              <span>গোপনীয়তা: আপনার নাম, মোবাইল নম্বর ও ঠিকানা ওয়েবসাইটের কোথাও প্রকাশ করা হবে না। এই তথ্য শুধুমাত্র সংগঠনের অ্যাডমিন দেখতে পারবেন এবং জরুরি রক্তের প্রয়োজনে যোগাযোগের জন্য ব্যবহৃত হবে।</span>
+            </p>
+
+            <button type="submit" class="btn-danger donor-submit w-full py-3.5">
+              <i class="fa-solid fa-droplet"></i> রক্তদাতা নিবন্ধন জমা দিন
+            </button>
+          </form>
+
+          <!-- Success Receipt — name, blood group & district only.
+               The mobile number and address are never shown here. -->
+          <div id="donor-success" class="hidden relative z-20 mt-6 pt-6 text-slate-800 text-center space-y-4 border-t border-red-100">
+            <div class="flex flex-col items-center gap-3">
+              <div class="d-done" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+              <img id="donor-receipt-photo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuCmm+CmrOCmvyI+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNFREY4RUYiLz4KICA8Y2lyY2xlIGN4PSIzMjIiIGN5PSI2MiIgcj0iMjQiIGZpbGw9IiNEN0YwREMiLz4KICA8cGF0aCBkPSJNNDAgMjQ2IEwxNTAgMTQwIEwyMTYgMjA0IEwyNjggMTU2IEwzNjAgMjQ2IFoiIGZpbGw9IiNCMkUyQkMiLz4KICA8cmVjdCB4PSIxNzYiIHk9Ijk2IiB3aWR0aD0iNDgiIGhlaWdodD0iMzgiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiM0REMzNkIiIHN0cm9rZS13aWR0aD0iNiIvPgogIDxjaXJjbGUgY3g9IjIwMCIgY3k9IjExNSIgcj0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNERDMzZCIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cGF0aCBkPSJNMTg4IDk2IHYtOCBhNiA2IDAgMCAxIDYtNiBoMTIgYTYgNiAwIDAgMSA2IDYgdjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzREQzM2QiIgc3Ryb2tlLXdpZHRoPSI2Ii8+Cjwvc3ZnPgo=" alt="রক্তদাতার ছবি" class="hidden w-24 h-24 rounded-full object-cover border-2 border-brand-red">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-red-100 text-brand-redDark text-xs font-semibold">
+                <i class="fa-solid fa-circle-check"></i> নিবন্ধন সফলভাবে গৃহীত
+              </div>
+            </div>
+            <h4 class="text-2xl font-semibold text-slate-900">ধন্যবাদ! আপনি রক্তদাতা হিসেবে নিবন্ধিত হলেন</h4>
+            <div class="d-rows bg-red-50 border border-red-200 rounded-xl p-5 max-w-md mx-auto text-left text-xs sm:text-sm text-slate-700">
+              <p class="flex justify-between gap-3"><span class="font-semibold">নাম:</span> <span id="donor-receipt-name" class="font-semibold"></span></p>
+              <p class="flex justify-between gap-3"><span class="font-semibold">রক্তের গ্রুপ:</span> <span id="donor-receipt-blood" class="font-semibold text-brand-redDark"></span></p>
+              <p class="flex justify-between gap-3"><span class="font-semibold">জেলা:</span> <span id="donor-receipt-district" class="font-semibold"></span></p>
+              <p class="flex justify-between gap-3"><span class="font-semibold">রক্ত দিতে প্রস্তুত:</span> <span id="donor-receipt-ready" class="font-semibold"></span></p>
+              <p id="donor-receipt-last-row" class="flex justify-between gap-3" style="display:none"><span class="font-semibold">শেষ রক্তদান:</span> <span id="donor-receipt-last" class="font-semibold"></span></p>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">আপনার মোবাইল নম্বর ও ঠিকানা এখানে দেখানো হয়নি — সেগুলো শুধুমাত্র সংগঠনের অ্যাডমিনের কাছে থাকবে। জরুরি প্রয়োজনে সংগঠনের পক্ষ থেকে আপনার সাথে যোগাযোগ করা হবে।</p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button id="donor-form-reset-btn" type="button" class="btn-danger px-5 py-2.5 text-sm">
+                আরেকটি ফরম পূরণ করুন
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- ================= NOTICES PAGE (separate page view — full notice list) ================= -->
     <section id="notices" class="py-20 bg-slate-50 border-t border-slate-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1972,7 +2200,11 @@
             ? 'Membership Application | Ekota Youth Forum Bangladesh'
             : page === 'notices'
               ? 'Notice Board | Ekota Youth Forum Bangladesh'
-              : 'Ekota Youth Forum Bangladesh | Tomorrow\'s Country Through the Power of Unity';
+              : page === 'certificate'
+                ? 'Certificate Verification | Ekota Youth Forum Bangladesh'
+                : page === 'blood-donor'
+                  ? 'Blood Donor Registration | Ekota Youth Forum Bangladesh'
+                  : 'Ekota Youth Forum Bangladesh | Tomorrow\'s Country Through the Power of Unity';
       }
       return page === 'donation'
         ? 'অনুদান | একতা ইয়ুথ ফোরাম বাংলাদেশ'
@@ -1980,7 +2212,11 @@
           ? 'সদস্য আবেদন | একতা ইয়ুথ ফোরাম বাংলাদেশ'
           : page === 'notices'
             ? 'নোটিশ বোর্ড | একতা ইয়ুথ ফোরাম বাংলাদেশ'
-            : homeTitle;
+            : page === 'certificate'
+              ? 'সার্টিফিকেট যাচাই | একতা ইয়ুথ ফোরাম বাংলাদেশ'
+              : page === 'blood-donor'
+                ? 'রক্তদাতা নিবন্ধন | একতা ইয়ুথ ফোরাম বাংলাদেশ'
+                : homeTitle;
     }
 
     // 1. Mobile Sidebar — slides in from the left like a door, on the top
@@ -2046,13 +2282,15 @@
     }
     window.addEventListener('scroll', updateNavbarState, { passive: true });
 
-    // 1b. Page Router — Donation & Membership are separate pages, everything else is Home
+    // 1b. Page Router — Donation, Membership, Notices, Certificate & Blood Donor are separate pages, everything else is Home
     const donationSection = document.getElementById('donation');
     const joinSection = document.getElementById('join');
     const noticesSection = document.getElementById('notices');
+    const certificateSection = document.getElementById('certificate');
+    const bloodDonorSection = document.getElementById('blood-donor');
     const homeSections = [];
     document.querySelectorAll('main > section').forEach(sec => {
-      if (sec.id !== 'donation' && sec.id !== 'join' && sec.id !== 'notices') homeSections.push(sec);
+      if (sec.id !== 'donation' && sec.id !== 'join' && sec.id !== 'notices' && sec.id !== 'certificate' && sec.id !== 'blood-donor') homeSections.push(sec);
     });
     const homeTitle = 'একতা ইয়ুথ ফোরাম বাংলাদেশ | একতার শক্তিতে আগামীর দেশ';
     let currentPage = 'home';
@@ -2064,6 +2302,8 @@
       if (donationSection) donationSection.classList.toggle('hidden', page !== 'donation');
       if (joinSection) joinSection.classList.toggle('hidden', page !== 'join');
       if (noticesSection) noticesSection.classList.toggle('hidden', page !== 'notices');
+      if (certificateSection) certificateSection.classList.toggle('hidden', page !== 'certificate');
+      if (bloodDonorSection) bloodDonorSection.classList.toggle('hidden', page !== 'blood-donor');
       document.title = pageTitleFor(page);
       if (anchorId) {
         const target = document.getElementById(anchorId);
@@ -2091,6 +2331,14 @@
           e.preventDefault();
           history.replaceState(null, '', '#notices');
           showPage('notices');
+        } else if (href === '#certificate') {
+          e.preventDefault();
+          history.replaceState(null, '', '#certificate');
+          showPage('certificate');
+        } else if (href === '#blood-donor') {
+          e.preventDefault();
+          history.replaceState(null, '', '#blood-donor');
+          showPage('blood-donor');
         } else if (href && href.length > 1 && currentPage !== 'home') {
           e.preventDefault();
           history.replaceState(null, '', href);
@@ -2103,6 +2351,8 @@
       if (window.location.hash === '#donation') showPage('donation');
       else if (window.location.hash === '#join') showPage('join');
       else if (window.location.hash === '#notices') showPage('notices');
+      else if (window.location.hash === '#certificate') showPage('certificate');
+      else if (window.location.hash === '#blood-donor') showPage('blood-donor');
       else if (currentPage !== 'home') showPage('home', window.location.hash ? window.location.hash.slice(1) : null);
     });
 
@@ -2110,6 +2360,8 @@
     if (window.location.hash === '#donation') showPage('donation');
     else if (window.location.hash === '#join') showPage('join');
     else if (window.location.hash === '#notices') showPage('notices');
+    else if (window.location.hash === '#certificate') showPage('certificate');
+    else if (window.location.hash === '#blood-donor') showPage('blood-donor');
     else if (window.location.hash && window.location.hash.length > 1) showPage('home', window.location.hash.slice(1));
     else showPage('home');
     updateNavbarState();
@@ -2473,12 +2725,13 @@
     }
 
     // QR landing: opening the site with ?cert=<id> — the link the printed
-    // certificate's QR code encodes — goes to the certificate section and
+    // certificate's QR code encodes — goes to the certificate page and
     // verifies that number automatically.
     (function () {
       const certParam = new URLSearchParams(window.location.search).get('cert');
       if (certParam) {
-        showPage('home', 'certificate');
+        history.replaceState(null, '', '#certificate');
+        showPage('certificate');
         setTimeout(() => quickVerifyCert(certParam), 200);
       }
     })();
@@ -2616,9 +2869,9 @@
       if (viewMyCertBtn) {
         viewMyCertBtn.addEventListener('click', () => {
           if (lastGeneratedMemberId) {
-            // Certificate section lives on the Home page — go there first, then verify
+            // Certificate lives on its own page — go there, then verify
             history.replaceState(null, '', '#certificate');
-            showPage('home', 'certificate');
+            showPage('certificate');
             setTimeout(() => quickVerifyCert(lastGeneratedMemberId), 150);
           }
         });
@@ -2634,6 +2887,95 @@
         }
         successBox.classList.add('hidden');
         form.classList.remove('hidden');
+      });
+    }
+
+    // 9b. Blood Donor Registration — a SEPARATE form from Membership.
+    //     Donor details are ADMIN-ONLY: nothing submitted here is ever
+    //     listed on the site (no public donor directory — the blood section
+    //     keeps showing group-wise counts only), and the receipt below
+    //     deliberately omits the mobile number and address. Like the other
+    //     forms this is front-end only for now: no data leaves the browser
+    //     until the admin backend is built.
+    const donorForm = document.getElementById('blood-donor-form');
+    const donorSuccessBox = document.getElementById('donor-success');
+    const donorResetBtn = document.getElementById('donor-form-reset-btn');
+    const donorPhotoInput = document.getElementById('donor-photo');
+    const donorPhotoPreviewImg = document.getElementById('donor-photo-preview-img');
+    const donorPhotoPlaceholder = document.getElementById('donor-photo-placeholder');
+    let donorPhotoURL = '';
+    let lastDonorReceipt = null;
+
+    if (donorPhotoInput) {
+      donorPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          if (donorPhotoURL) URL.revokeObjectURL(donorPhotoURL);
+          donorPhotoURL = URL.createObjectURL(file);
+          donorPhotoPreviewImg.src = donorPhotoURL;
+          donorPhotoPreviewImg.classList.remove('hidden');
+          donorPhotoPlaceholder.classList.add('hidden');
+        } else {
+          donorPhotoURL = '';
+          donorPhotoPreviewImg.classList.add('hidden');
+          donorPhotoPlaceholder.classList.remove('hidden');
+        }
+      });
+    }
+
+    // Receipt fields are re-rendered on language toggle so they follow BN/EN
+    function renderDonorReceipt() {
+      if (!lastDonorReceipt) return;
+      const photoEl = document.getElementById('donor-receipt-photo');
+      if (donorPhotoURL) {
+        photoEl.src = donorPhotoURL;
+        photoEl.classList.remove('hidden');
+      } else {
+        photoEl.classList.add('hidden');
+      }
+      document.getElementById('donor-receipt-name').textContent = lastDonorReceipt.name;
+      document.getElementById('donor-receipt-blood').textContent = lastDonorReceipt.blood;
+      document.getElementById('donor-receipt-district').textContent = lastDonorReceipt.district;
+      document.getElementById('donor-receipt-ready').textContent = currentLang === 'en'
+        ? (lastDonorReceipt.ready === 'হ্যাঁ' ? 'Yes' : 'No')
+        : lastDonorReceipt.ready;
+      const lastRow = document.getElementById('donor-receipt-last-row');
+      if (lastDonorReceipt.lastDonation) {
+        document.getElementById('donor-receipt-last').textContent = langDigits(toBengaliNumber(lastDonorReceipt.lastDonation));
+        lastRow.style.display = 'flex';
+      } else {
+        lastRow.style.display = 'none';
+      }
+    }
+
+    if (donorForm && donorSuccessBox && donorResetBtn) {
+      donorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const readyEl = donorForm.querySelector('input[name="donor-ready"]:checked');
+        lastDonorReceipt = {
+          name: document.getElementById('donor-full-name').value.trim(),
+          blood: document.getElementById('donor-blood-group').value,
+          district: document.getElementById('donor-district').value.trim(),
+          ready: readyEl ? readyEl.value : 'হ্যাঁ',
+          lastDonation: document.getElementById('donor-last-donation').value
+        };
+        renderDonorReceipt();
+        donorForm.classList.add('hidden');
+        donorSuccessBox.classList.remove('hidden');
+        donorSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(tr('রক্তদাতা নিবন্ধন সম্পন্ন হয়েছে! ধন্যবাদ।'));
+      });
+
+      donorResetBtn.addEventListener('click', () => {
+        donorForm.reset();
+        lastDonorReceipt = null;
+        donorPhotoURL = '';
+        if (donorPhotoPreviewImg && donorPhotoPlaceholder) {
+          donorPhotoPreviewImg.classList.add('hidden');
+          donorPhotoPlaceholder.classList.remove('hidden');
+        }
+        donorSuccessBox.classList.add('hidden');
+        donorForm.classList.remove('hidden');
       });
     }
 
@@ -2678,6 +3020,36 @@
       'মিশন ও ভিশন': 'Mission & Vision',
       'মাঠপর্যায়ের কাজ': 'Field Work',
       'রক্তের গ্রুপ ভিত্তিক সদস্য': 'Members by Blood Group',
+      'রক্তদাতা হিসেবে নিবন্ধন করুন': 'Register as a Blood Donor',
+      'স্বেচ্ছায় রক্তদান': 'Voluntary Blood Donation',
+      'রক্তদাতা নিবন্ধন ফরম': 'Blood Donor Registration Form',
+      'জরুরি মুহূর্তে একজন মুমূর্ষু রোগীর পাশে দাঁড়াতে রক্তদাতা হিসেবে নিবন্ধন করুন। আপনার তথ্য ওয়েবসাইটে প্রকাশ করা হবে না — শুধুমাত্র সংগঠনের অ্যাডমিন দেখতে পারবেন।': 'Register as a blood donor to stand beside a patient in an emergency. Your information will not be published on the website — only the organisation\'s admin can see it.',
+      'পূর্ণ নাম': 'Full Name',
+      'জেলা': 'District',
+      'যেমন: ঢাকা': 'e.g. Dhaka',
+      'গ্রাম/মহল্লা, থানা': 'Village/area, police station',
+      'শেষ রক্তদানের তারিখ': 'Date of Last Blood Donation',
+      'আগে রক্ত না দিয়ে থাকলে খালি রাখুন।': 'Leave blank if you have never donated blood before.',
+      'জরুরি প্রয়োজনে রক্ত দিতে প্রস্তুত আছেন কিনা?': 'Are you ready to donate blood in an emergency?',
+      'হ্যাঁ, প্রস্তুত আছি': 'Yes, I am ready',
+      'এখন নয়': 'Not now',
+      'ছবি ঐচ্ছিক': 'Photo (optional)',
+      'আপনার ছবি আপলোড করুন': 'Upload your photo',
+      '(ঐচ্ছিক — বাধ্যতামূলক নয়)': '(Optional — not compulsory)',
+      'চাইলে সাম্প্রতিক একটি ছবি দিন (JPG/PNG)। ছবি না দিলেও নিবন্ধন সম্পন্ন হবে।': 'You may add a recent photo (JPG/PNG). Registration will still be completed without one.',
+      'ছবি প্রিভিউ': 'Photo preview',
+      'গোপনীয়তা: আপনার নাম, মোবাইল নম্বর ও ঠিকানা ওয়েবসাইটের কোথাও প্রকাশ করা হবে না। এই তথ্য শুধুমাত্র সংগঠনের অ্যাডমিন দেখতে পারবেন এবং জরুরি রক্তের প্রয়োজনে যোগাযোগের জন্য ব্যবহৃত হবে।': 'Privacy: Your name, mobile number and address will not be published anywhere on the website. Only the organisation\'s admin can see this information, and it will be used to contact you when blood is urgently needed.',
+      'রক্তদাতা নিবন্ধন জমা দিন': 'Submit Donor Registration',
+      'রক্তদাতার ছবি': 'Blood donor\'s photo',
+      'নিবন্ধন সফলভাবে গৃহীত': 'Registration received successfully',
+      'ধন্যবাদ! আপনি রক্তদাতা হিসেবে নিবন্ধিত হলেন': 'Thank you! You are now registered as a blood donor',
+      'নাম:': 'Name:',
+      'রক্তের গ্রুপ:': 'Blood Group:',
+      'জেলা:': 'District:',
+      'রক্ত দিতে প্রস্তুত:': 'Ready to donate:',
+      'শেষ রক্তদান:': 'Last donation:',
+      'আপনার মোবাইল নম্বর ও ঠিকানা এখানে দেখানো হয়নি — সেগুলো শুধুমাত্র সংগঠনের অ্যাডমিনের কাছে থাকবে। জরুরি প্রয়োজনে সংগঠনের পক্ষ থেকে আপনার সাথে যোগাযোগ করা হবে।': 'Your mobile number and address are not shown here — they stay with the organisation\'s admin only. The organisation will contact you when blood is urgently needed.',
+      'রক্তদাতা নিবন্ধন সম্পন্ন হয়েছে! ধন্যবাদ।': 'Blood donor registration complete! Thank you.',
       'ম্যানেজমেন্ট কমিটি': 'Management Committee',
       'ফটো গ্যালারি': 'Photo Gallery',
       'সার্টিফিকেট যাচাই': 'Certificate Verification',
@@ -3040,6 +3412,7 @@
       const certBox = document.getElementById('cert-result-box');
       if (lastVerifiedCertId && certBox && !certBox.classList.contains('hidden')) renderCertResult();
       if (lastReceipt && successBox && !successBox.classList.contains('hidden')) renderReceipt();
+      if (lastDonorReceipt && donorSuccessBox && !donorSuccessBox.classList.contains('hidden')) renderDonorReceipt();
     }
 
     function setLanguage(lang) {

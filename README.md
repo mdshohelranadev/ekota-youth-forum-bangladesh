@@ -7,7 +7,16 @@ Live site (GitHub Pages): https://mdshohelranadev.github.io/ekota-youth-forum-ba
 ## About
 Youth volunteer organisation working on voluntary blood donation, government allowance support, drug-free sports tournaments, and food relief.
 
-## Latest update (2026-12-06)
+## Latest update (2026-12-07)
+New on 2026-12-07:
+
+- Certificate MOVED OFF the home page: the certificate verify section is no longer on home — it is now a separate Certificate page (same showPage pattern as Donation/Membership/Notices, with back button). Navbar "সার্টিফিকেট" opens it; verify, QR scan and ?cert= links (e.g. ?cert=EYF-2026-1001) land on the certificate page and auto-verify. The gold ornate A4 Landscape certificate design is unchanged. Home now has 7 sections besides hero & footer.
+- Blood Donor registration form ADDED: a separate Blood Donor page (#blood-donor) with fields — full name, active mobile, blood group (8 options), district (separate field), current address/area, last donation date, ready to donate yes/no, optional photo (live preview). Success receipt shows name, blood group, district, readiness and last donation date only — NO phone/address on the receipt.
+- Blood section now has 2 EQUAL-SIZE button cards below the group-wise counts (desktop side-by-side, mobile stacked, same height & width): red "জরুরী রক্তের জন্য কল করুন" + 01617888120 (tel link) and green "রক্তদাতা হিসাবে নিবন্ধন করুন" (opens the donor form page). The donor form page has NO back button ("হোমে ফিরুন" removed from this page only; other pages keep theirs) and NO header panel — only the form in a white card.
+- Donor data is ADMIN-ONLY by decision: no public donor list/directory anywhere on the site; the Blood section keeps group-wise counts only. Backend does not exist yet — form submission is front-end demo like Membership (no server save); sending/storing donor data to admin is a later step.
+- Gallery photos compressed for the push: the 4 unique gallery photos (1792×1344) resized to 1000×750 WebP quality 72 and re-inlined, so the file stays under the push size limit. No photo was removed.
+
+## 2026-12-06
 Built on the supplied V3 file, with the 2026-12-05 and 2026-12-06 preview changes. New on 2026-12-06:
 
 - Notice Board section added below the Gallery section (before Certificate): white card, green document icon + "নোটিশ বোর্ড" heading, 3 sample notices (green dot, Bengali-digit date, red "নতুন" pill, chevron, divider), green "সকল নোটিশ দেখুন →" button opens a full Notices page (same showPage pattern as Donation/Membership, with back button). Sample notices to be replaced with real ones when supplied. Home now has 8 sections besides hero & footer.
