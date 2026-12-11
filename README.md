@@ -7,7 +7,21 @@ Live site (GitHub Pages): https://mdshohelranadev.github.io/ekota-youth-forum-ba
 ## About
 Youth volunteer organisation working on voluntary blood donation, government allowance support, drug-free sports tournaments, and food relief.
 
-## Latest update (2026-12-07)
+## Latest update (2026-12-11)
+New on 2026-12-11:
+
+- Membership page REDESIGNED to match the Blood Donor form: single white card, no header panel, no back button; donor-style inputs with icons, red focus ring, custom dropdown chevron, photo dropzone, green privacy note bar, big submit button, donor-style success receipt with member ID. Fields and functionality unchanged (photo mandatory, member ID generate, certificate DB add).
+- Activities list UPDATED to 5 items in 3 places — hero checklist, footer "আমাদের মূল ক্ষেত্রসমূহ" list, and the Membership form activity dropdown: রক্তদান ও জরুরি মানবিক সহায়তা / সরকারি ভাতা ও সামাজিক সেবা প্রাপ্তিতে সহযোগিতা / ক্রীড়া উন্নয়ন ও মাদকবিরোধী সচেতনতামূলক কার্যক্রম / দুর্যোগকালীন ত্রাণ ও খাদ্য সহায়তা বিতরণ / সামাজিক উন্নয়ন ও মানবকল্যাণমূলক সকল কার্যক্রমে সার্বিক সেবা।
+- Hero checklist: the dark green card box was REMOVED — logo, org name, subtitle and the 5 checklist items now sit directly on the hero's deep green background; checklist text is larger (~17–19%) and every label stays on a single line (fluid sizing).
+- Activities filter buttons REMOVED — all 4 activity cards show together.
+- Activity cards REDESIGNED: photo on top (full-width), white body with bold title, subtitle line and description, compact "বিস্তারিত" button opening a separate details page per post, 16:9 thumbnail, no pink frame, orange bottom line. The old green title banner and modal are gone.
+- Gallery: slides are 16:9, the category badge is now an overlay pill inside the image's top-left corner, the lightbox shows the same 16:9 ratio as the card, and the gallery cards have a light-green border.
+- Impact Stats: the 4 red cards are shorter; all 4 labels are the same size and single-line (the longest, "খাবার ও ত্রাণ সহায়তা প্রাপ্ত", fits on one line on mobile too).
+- Home bottom অনুদান / সদস্য link cards trimmed: description and "পেজে যান →" text removed, icon tile background transparent, height reduced; the whole card is still a link to the Donation / Membership page.
+- Mission/Vision card titles: the English "(Mission)" / "(Vision)" removed — the titles are now just "আমাদের মিশন" / "আমাদের ভিশন".
+- Gallery photos compressed for the push: the 4 unique photos (1792×1344, each embedded 4 times across gallery/lightbox/activity cards/details pages) resized to 1000×750 WebP quality 72 and re-inlined, so the file stays under the push size limit. No photo was removed. `index.html` is now about 4.4 MB.
+
+## 2026-12-07
 New on 2026-12-07:
 
 - Certificate MOVED OFF the home page: the certificate verify section is no longer on home — it is now a separate Certificate page (same showPage pattern as Donation/Membership/Notices, with back button). Navbar "সার্টিফিকেট" opens it; verify, QR scan and ?cert= links (e.g. ?cert=EYF-2026-1001) land on the certificate page and auto-verify. The gold ornate A4 Landscape certificate design is unchanged. Home now has 7 sections besides hero & footer.
@@ -51,7 +65,7 @@ Earlier changes:
 
 Donation and Membership Application are separate pages (not on the home page): home has small link cards for both, and `#donation` / `#join` open them directly. Certificate verification (e.g. EYF-2026-1001) works on the site.
 
-Note: the supplied V3 file is 8.6 MB because its 4 gallery photos were embedded at 1792×1344. They were resized to 1000px (quality 72 WebP) so the GitHub push would go through — `index.html` is now about 2.9 MB (the extra size vs the earlier 1.5 MB is the hero watermark photo, embedded at its original 960×553 size, plus the self-hosted fonts now embedded as data URIs and the certificate's gold ornament graphics). No photo, text, or feature removed. The original 8.6 MB file is kept with the user.
+Note: the supplied V3 file is 8.6 MB because its 4 gallery photos were embedded at 1792×1344. They were resized to 1000px (quality 72 WebP) so the GitHub push would go through — `index.html` is now about 4.4 MB (the 4 photos are embedded 4 times each across gallery, lightbox, activity cards and details pages; the extra size vs the earlier 1.5 MB is also the hero watermark photo, embedded at its original 960×553 size, plus the self-hosted fonts now embedded as data URIs and the certificate's gold ornament graphics). No photo, text, or feature removed. The original 8.6 MB file is kept with the user.
 
 ## Tech
 Single static HTML page (`index.html`) — no build step. Open it in a browser, or serve it with any static host.
